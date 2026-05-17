@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { ChevronLeft, Wrench, AlertTriangle } from 'lucide-react';
 import { useTicket, useTicketActivities } from '../hooks/useTickets';
 import { TicketTimeline } from '../components/TicketTimeline';
 import { Modal } from '../../../components/ui/Modal';
 import { RejectTicketForm, AssignTechnicianForm, ResolveTicketForm } from '../components/forms/TicketForms';
 import { workflowService } from '../services/workflow.service';
-import { ticketService }   from '../services/ticket.service';
 import { useAuth } from '../../../hooks/useAuth';
 import {
   STATUS_LABELS, STATUS_COLORS, PRIORITY_COLORS, PRIORITY_LABELS, TYPE_LABELS,
@@ -18,7 +17,6 @@ type ModalType = 'reject' | 'assign' | 'resolve' | null;
 
 export default function TicketDetailPage() {
   const { id }     = useParams();
-  const navigate   = useNavigate();
   const { getSession } = useAuth();
   const session    = getSession();
   const user       = session?.email ?? '';

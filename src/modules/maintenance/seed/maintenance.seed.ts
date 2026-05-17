@@ -1,7 +1,6 @@
 import { db } from '../../../db/database';
 import type { MaintenanceTicket, TicketActivity, AppNotification } from '../types/maintenance.types';
 
-const NOW = new Date().toISOString();
 const DAY = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 
 export async function seedMaintenanceIfEmpty(): Promise<void> {
@@ -75,7 +74,7 @@ export async function seedMaintenanceIfEmpty(): Promise<void> {
 
   // Activités
   const activities: TicketActivity[] = tickets.flatMap(t => {
-    const base = [{ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket créé', performedBy: t.createdBy, newStatus: 'draft', createdAt: t.createdAt }];
+    const base: TicketActivity[] = [{ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket créé', performedBy: t.createdBy, newStatus: 'draft', createdAt: t.createdAt }];
     if (t.status !== 'draft') base.push({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket soumis pour validation', performedBy: t.createdBy, oldStatus: 'draft', newStatus: 'pending_review', createdAt: t.createdAt });
     if (['approved','scheduled','in_progress','resolved','closed'].includes(t.status)) base.push({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket approuvé', performedBy: t.assignedTo!, oldStatus: 'pending_review', newStatus: 'approved', createdAt: DAY(4) });
     if (['scheduled','in_progress','resolved','closed'].includes(t.status)) base.push({ id: crypto.randomUUID(), ticketId: t.id, action: `Technicien assigné : ${t.assignedTechnicianId}`, performedBy: t.assignedTo!, oldStatus: 'approved', newStatus: 'scheduled', createdAt: DAY(3) });

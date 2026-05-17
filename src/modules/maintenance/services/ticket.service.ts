@@ -1,6 +1,5 @@
 import { ticketRepository } from '../repositories/ticket.repository';
 import { activityService }  from './activity.service';
-import { notificationService } from './notification.service';
 import type { CreateTicketInput, MaintenanceTicket, TicketFilters } from '../types/maintenance.types';
 
 export class TicketService {

@@ -175,7 +175,7 @@ export interface TicketFilters {
 
 // ── Zod schemas ───────────────────────────────────────────────────────────────
 export const createTicketSchema = z.object({
-  assetId:     z.number({ required_error: 'Asset requis' }),
+  assetId:     z.number({ error: 'Asset requis' }),
   title:       z.string().min(5, 'Titre trop court (min. 5 caractères)'),
   description: z.string().optional(),
   type:        z.enum(['repair', 'maintenance', 'renovation', 'inspection'] as const),

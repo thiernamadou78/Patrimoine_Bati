@@ -29,7 +29,7 @@ export function useTicketActivities(ticketId: string | undefined): TicketActivit
   return useLiveQuery(
     () => (ticketId
       ? db.ticketActivities.where('ticketId').equals(ticketId).sortBy('createdAt')
-      : Promise.resolve([])),
+      : Promise.resolve([] as TicketActivity[])),
     [ticketId],
   );
 }
