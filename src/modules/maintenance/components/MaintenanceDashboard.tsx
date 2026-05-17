@@ -13,17 +13,18 @@ const STATUS_BAR_COLORS: Record<string, string> = {
 };
 
 export function MaintenanceDashboard() {
-  const counts     = useTicketCounts() ?? {};
+  const rawCounts  = useTicketCounts();
+  const counts     = (rawCounts ?? {}) as Partial<Record<string, number>>;
   const activities = useRecentActivities(10) ?? [];
 
-  const open     = (counts['pending_review'] ?? 0) + (counts['approved'] ?? 0) + (counts['scheduled'] ?? 0) + (counts['in_progress'] ?? 0);
-  const critical  = 0; // à enrichir si le ticket a un score critique
-  const resolved  = counts['resolved'] ?? 0;
+  const open       = (counts['pending_review'] ?? 0) + (counts['approved'] ?? 0) + (counts['scheduled'] ?? 0) + (counts['in_progress'] ?? 0);
+  const critical   = 0;
+  const resolved   = counts['resolved'] ?? 0;
   const inProgress = counts['in_progress'] ?? 0;
 
   const chartData = KANBAN_COLUMNS.map(s => ({
-    name:  STATUS_LABELS[s],
-    value: counts[s] ?? 0,
+    name:   STATUS_LABELS[s],
+    value:  counts[s] ?? 0,
     status: s,
   }));
 
@@ -59,7 +60,7 @@ export function MaintenanceDashboard() {
               <YAxis tick={{ fontSize: 10 }} width={24} allowDecimals={false} />
               <Tooltip
                 contentStyle={{ fontSize: 12, borderRadius: 8 }}
-                formatter={(v: number) => [v, 'tickets']}
+                formatter={(v) => [v ?? 0, 'tickets']}
               />
               <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                 {chartData.map(d => (

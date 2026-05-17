@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Upload, Download, CheckCircle2, AlertCircle, XCircle,
+  Download, CheckCircle2, AlertCircle, XCircle,
   ChevronRight, Loader2, FileSpreadsheet, SkipForward,
 } from 'lucide-react';
 import { parseExcelFile }       from './excel.parser';

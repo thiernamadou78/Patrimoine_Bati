@@ -10,20 +10,20 @@ const DATE_RE          = /^\d{4}-\d{2}-\d{2}$/;
 const baseSchema = z.object({
   nom:      z.string().min(1, 'Nom requis'),
   categorie: z.string().refine(
-    v => (VALID_CATEGORIES as readonly string[]).includes(v),
-    v => ({ message: `Catégorie "${v}" invalide — valeurs : ${VALID_CATEGORIES.join(', ')}` }),
+    (v: string) => (VALID_CATEGORIES as readonly string[]).includes(v),
+    `Catégorie invalide — valeurs : ${VALID_CATEGORIES.join(', ')}`,
   ),
   type: z.string().refine(
-    v => VALID_TYPES.includes(v),
-    v => ({ message: `Type "${v}" non reconnu` }),
+    (v: string) => VALID_TYPES.includes(v),
+    'Type non reconnu',
   ),
   etat: z.string().optional().refine(
-    v => !v || (VALID_ETATS as readonly string[]).includes(v),
-    v => ({ message: `État "${v}" invalide` }),
+    (v: string | undefined) => !v || (VALID_ETATS as readonly string[]).includes(v),
+    'État invalide',
   ),
   dateAcquisition: z.string().optional().refine(
-    v => !v || DATE_RE.test(v),
-    { message: 'Date invalide — format attendu : YYYY-MM-DD' },
+    (v: string | undefined) => !v || DATE_RE.test(v),
+    'Date invalide — format attendu : YYYY-MM-DD',
   ),
 });
 

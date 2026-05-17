@@ -2,7 +2,8 @@ import { assetRepository, type IAssetRepository } from '../repositories/asset.re
 import type { Asset, AssetFilters, AssetType, CreateAssetDTO, PaginatedResult, UpdateAssetDTO } from '../types/asset.types';
 
 export class AssetService {
-  constructor(private repo: IAssetRepository) {}
+  private repo: IAssetRepository;
+  constructor(repo: IAssetRepository) { this.repo = repo; }
 
   async createAsset(data: CreateAssetDTO): Promise<number> {
     const now  = new Date().toISOString();

@@ -190,7 +190,7 @@ export const assignTechnicianSchema = z.object({
   assignedTechnicianId:    z.string().min(1, 'Technicien requis').optional(),
   assignedProviderName:    z.string().optional(),
   estimatedResolutionDate: z.string().min(1, 'Date estimée requise'),
-  estimatedCost:           z.coerce.number().min(0).optional(),
+  estimatedCost:           z.number().min(0).optional(),
   comment:                 z.string().optional(),
 }).refine(d => d.assignedTechnicianId || d.assignedProviderName, {
   message: 'Indiquez un technicien ou un prestataire',
@@ -199,7 +199,7 @@ export const assignTechnicianSchema = z.object({
 
 export const resolveTicketSchema = z.object({
   resolutionReport: z.string().min(20, 'Rapport requis (min. 20 caractères)'),
-  actualCost:       z.coerce.number().min(0).optional(),
+  actualCost:       z.number().min(0).optional(),
   partsReplaced:    z.string().optional(),
 });
 

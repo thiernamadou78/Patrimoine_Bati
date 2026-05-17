@@ -74,11 +74,12 @@ export async function seedMaintenanceIfEmpty(): Promise<void> {
 
   // Activités
   const activities: TicketActivity[] = tickets.flatMap(t => {
-    const base: TicketActivity[] = [{ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket créé', performedBy: t.createdBy, newStatus: 'draft', createdAt: t.createdAt }];
-    if (t.status !== 'draft') base.push({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket soumis pour validation', performedBy: t.createdBy, oldStatus: 'draft', newStatus: 'pending_review', createdAt: t.createdAt });
-    if (['approved','scheduled','in_progress','resolved','closed'].includes(t.status)) base.push({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket approuvé', performedBy: t.assignedTo!, oldStatus: 'pending_review', newStatus: 'approved', createdAt: DAY(4) });
-    if (['scheduled','in_progress','resolved','closed'].includes(t.status)) base.push({ id: crypto.randomUUID(), ticketId: t.id, action: `Technicien assigné : ${t.assignedTechnicianId}`, performedBy: t.assignedTo!, oldStatus: 'approved', newStatus: 'scheduled', createdAt: DAY(3) });
-    if (['resolved','closed'].includes(t.status)) base.push({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket résolu', performedBy: t.assignedTechnicianId!, oldStatus: 'in_progress', newStatus: 'resolved', comment: t.resolutionReport?.slice(0, 80), createdAt: DAY(2) });
+    const make = (a: TicketActivity): TicketActivity => a;
+    const base: TicketActivity[] = [make({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket créé', performedBy: t.createdBy, newStatus: 'draft', createdAt: t.createdAt })];
+    if (t.status !== 'draft') base.push(make({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket soumis pour validation', performedBy: t.createdBy, oldStatus: 'draft', newStatus: 'pending_review', createdAt: t.createdAt }));
+    if (['approved','scheduled','in_progress','resolved','closed'].includes(t.status)) base.push(make({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket approuvé', performedBy: t.assignedTo!, oldStatus: 'pending_review', newStatus: 'approved', createdAt: DAY(4) }));
+    if (['scheduled','in_progress','resolved','closed'].includes(t.status)) base.push(make({ id: crypto.randomUUID(), ticketId: t.id, action: `Technicien assigné : ${t.assignedTechnicianId}`, performedBy: t.assignedTo!, oldStatus: 'approved', newStatus: 'scheduled', createdAt: DAY(3) }));
+    if (['resolved','closed'].includes(t.status)) base.push(make({ id: crypto.randomUUID(), ticketId: t.id, action: 'Ticket résolu', performedBy: t.assignedTechnicianId!, oldStatus: 'in_progress', newStatus: 'resolved', comment: t.resolutionReport?.slice(0, 80), createdAt: DAY(2) }));
     return base;
   });
 

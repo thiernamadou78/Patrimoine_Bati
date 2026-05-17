@@ -5,7 +5,7 @@ import type { AppNotification } from '../types/maintenance.types';
 
 export function useNotifications(userId: string | undefined): AppNotification[] | undefined {
   return useLiveQuery(
-    () => (userId ? db.notifications.where('userId').equals(userId).reverse().sortBy('createdAt') : Promise.resolve([])),
+    () => (userId ? db.notifications.where('userId').equals(userId).reverse().sortBy('createdAt') : Promise.resolve([] as AppNotification[])),
     [userId],
   );
 }

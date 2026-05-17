@@ -34,7 +34,7 @@ export function useAsset(id: number | undefined): Asset | undefined {
 // ── Enfants directs ───────────────────────────────────────────────────────────
 export function useAssetChildren(parentId: number | undefined): Asset[] | undefined {
   return useLiveQuery(
-    () => (parentId != null ? db.assets.where('parentAssetId').equals(parentId).toArray() : Promise.resolve([])),
+    () => (parentId != null ? db.assets.where('parentAssetId').equals(parentId).toArray() : Promise.resolve([] as Asset[])),
     [parentId],
   );
 }
